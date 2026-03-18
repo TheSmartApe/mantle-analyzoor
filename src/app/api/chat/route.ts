@@ -1,7 +1,45 @@
 export const maxDuration = 30;
 
+// Simple in-memory rate limiter (per IP, 10 requests per minute)
+const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
+const RATE_LIMIT = 10;
+const WINDOW_MS = 60_000;
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const entry = rateLimitMap.get(ip);
+
+  if (!entry || now > entry.resetAt) {
+    rateLimitMap.set(ip, { count: 1, resetAt: now + WINDOW_MS });
+    return false;
+  }
+
+  entry.count++;
+  return entry.count > RATE_LIMIT;
+}
+
 export async function POST(req: Request) {
+  // Rate limit by IP
+  const ip =
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    req.headers.get("x-real-ip") ||
+    "unknown";
+
+  if (isRateLimited(ip)) {
+    return new Response("Rate limit exceeded. Try again in a minute.", {
+      status: 429,
+    });
+  }
+
   const { messages, dashboardData } = await req.json();
+
+  // Basic validation
+  if (!messages || !Array.isArray(messages) || messages.length === 0) {
+    return new Response("Invalid request", { status: 400 });
+  }
+
+  // Limit conversation length to prevent token abuse
+  const recentMessages = messages.slice(-10);
 
   const systemPrompt = `You are the ANALYZOOOR — an AI agent specialized in the Mantle blockchain ecosystem.
 You provide actionable intelligence about DeFi yields, mETH staking, CeDeFi strategies, and ecosystem data on Mantle Network.
@@ -30,9 +68,9 @@ ${JSON.stringify(dashboardData, null, 2)}
 
   const apiMessages = [
     { role: "system", content: systemPrompt },
-    ...messages.map((m: { role: string; content: string }) => ({
+    ...recentMessages.map((m: { role: string; content: string }) => ({
       role: m.role,
-      content: m.content,
+      content: m.content.slice(0, 1000), // Cap input length
     })),
   ];
 
@@ -46,6 +84,7 @@ ${JSON.stringify(dashboardData, null, 2)}
       model: "gpt-4o-mini",
       messages: apiMessages,
       stream: true,
+      max_tokens: 500,
     }),
   });
 
@@ -55,7 +94,6 @@ ${JSON.stringify(dashboardData, null, 2)}
     return new Response("AI service error", { status: 500 });
   }
 
-  // Transform OpenAI SSE stream to Vercel AI SDK format
   const encoder = new TextEncoder();
   const decoder = new TextDecoder();
 
@@ -87,8 +125,9 @@ ${JSON.stringify(dashboardData, null, 2)}
             const json = JSON.parse(data);
             const content = json.choices?.[0]?.delta?.content;
             if (content) {
-              // Vercel AI SDK data stream format
-              controller.enqueue(encoder.encode(`0:${JSON.stringify(content)}\n`));
+              controller.enqueue(
+                encoder.encode(`0:${JSON.stringify(content)}\n`)
+              );
             }
           } catch {
             // skip
@@ -96,14 +135,16 @@ ${JSON.stringify(dashboardData, null, 2)}
         }
       }
 
-      // Send finish message
       controller.enqueue(
         encoder.encode(
           `e:{"finishReason":"stop","usage":{"promptTokens":0,"completionTokens":0},"isContinued":false}\n`
         )
       );
-      // Send done message  
-      controller.enqueue(encoder.encode(`d:{"finishReason":"stop","usage":{"promptTokens":0,"completionTokens":0}}\n`));
+      controller.enqueue(
+        encoder.encode(
+          `d:{"finishReason":"stop","usage":{"promptTokens":0,"completionTokens":0}}\n`
+        )
+      );
       controller.close();
     },
   });
