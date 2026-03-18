@@ -38,9 +38,17 @@ export function OracleSection({ dashboardData }: { dashboardData: any }) {
     }
   }, [address, isConnected]);
 
+  const prevIsLoading = useRef(false);
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+    // Only auto-scroll when a message is first sent (user submits)
+    // or when AI finishes (isLoading goes from true to false)
+    const justFinished = prevIsLoading.current && !isLoading;
+    const justSent = messages.length > 0 && messages[messages.length - 1]?.role === "user";
+    if (justSent || justFinished) {
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    }
+    prevIsLoading.current = isLoading;
+  }, [messages, isLoading]);
 
   const canChat = isConnected && mntStatus.eligible;
 
