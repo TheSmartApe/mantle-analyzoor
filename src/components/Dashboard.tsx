@@ -4,6 +4,16 @@ import { Card, StatBox } from "./Card";
 import { TvlChart } from "./TvlChart";
 import { OracleSection } from "./OracleSection";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
+import {
+  IconVault,
+  IconStake,
+  IconYield,
+  IconPulse,
+  IconChain,
+  IconToken,
+  IconArrowRight,
+  LogoMantle,
+} from "./icons";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type DashboardData = any;
@@ -20,8 +30,8 @@ function formatNumber(n: number): string {
 }
 
 function apyColor(apy: number): string {
-  if (apy >= 10) return "text-green-yield";
-  if (apy >= 3) return "text-yellow-yield";
+  if (apy >= 10) return "text-green-up";
+  if (apy >= 3) return "text-mantle-primary-light";
   return "text-mantle-text";
 }
 
@@ -43,9 +53,11 @@ export function Dashboard() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="text-4xl mb-4 animate-pulse">🔮</div>
-          <div className="text-mantle-cyan text-lg font-semibold">
-            Loading Mantle Oracle...
+          <div className="mb-4">
+            <LogoMantle className="w-12 h-12 mx-auto animate-pulse" />
+          </div>
+          <div className="text-mantle-primary text-lg font-semibold">
+            Loading ANALYZOOOR...
           </div>
           <div className="text-mantle-muted text-sm mt-2">
             Fetching live ecosystem data
@@ -66,37 +78,43 @@ export function Dashboard() {
   return (
     <div className="min-h-screen">
       {/* Header */}
-      <header className="border-b border-mantle-border bg-mantle-card/50 backdrop-blur-sm sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <header className="border-b border-mantle-border bg-mantle-card/80 backdrop-blur-md sticky top-0 z-40">
+        <div className="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="text-3xl">🔮</span>
+            <LogoMantle className="w-8 h-8" />
             <div>
-              <h1 className="text-xl font-bold text-white">
-                Mantle Oracle
+              <h1 className="text-lg font-bold text-white tracking-tight">
+                Mantle <span className="text-mantle-primary">ANALYZOOOR</span>
               </h1>
-              <p className="text-xs text-mantle-muted">
+              <p className="text-[11px] text-mantle-muted tracking-wide">
                 AI-Powered Ecosystem Intelligence
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-4 text-xs text-mantle-muted">
-            <span className="hidden md:inline">Block: {data.chainInfo?.blockNumber || "N/A"}</span>
-            <span className="hidden md:inline">Gas: {data.chainInfo?.gasPrice || "N/A"}</span>
-            <span className="text-mantle-cyan">● Live</span>
+          <div className="flex items-center gap-5">
+            <div className="hidden md:flex items-center gap-4 text-[11px] text-mantle-dim font-mono">
+              <span>Block {data.chainInfo?.blockNumber || "—"}</span>
+              <span className="text-mantle-border">|</span>
+              <span>{data.chainInfo?.gasPrice || "—"}</span>
+              <span className="text-mantle-border">|</span>
+              <span className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-green-up animate-pulse" />
+                Live
+              </span>
+            </div>
             <ConnectButton />
           </div>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 py-6 space-y-6">
-        {/* Section 1: Ask Mantle Oracle */}
+      <main className="max-w-7xl mx-auto px-6 py-8 space-y-8">
+        {/* Section 1: Ask ANALYZOOOR */}
         <OracleSection dashboardData={data} />
 
         {/* Row 2: CeDeFi Flywheel + mETH Intelligence */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* CeDeFi Flywheel Tracker */}
-          <Card title="CeDeFi Flywheel Tracker" icon="🏦">
-            <div className="grid grid-cols-2 gap-3 mb-4">
+          <Card title="CeDeFi Flywheel Tracker" icon={<IconVault />}>
+            <div className="grid grid-cols-2 gap-3 mb-5">
               <StatBox
                 label="Mantle Vault AUM"
                 value={data.cedefiStats?.mantleVaultAUM || "N/A"}
@@ -113,35 +131,32 @@ export function Dashboard() {
                 small
               />
               <StatBox
-                label="Native Assets on Bybit Alpha"
+                label="Bybit Alpha Assets"
                 value={String(data.cedefiStats?.nativeAssetsOnBybitAlpha || 0)}
                 small
               />
             </div>
-            <div className="bg-mantle-dark/50 rounded-lg p-3 text-xs text-mantle-muted">
-              <div className="flex items-center justify-center gap-2 text-sm">
-                <span className="bg-blue-500/20 text-blue-400 px-2 py-1 rounded">
+            <div className="bg-mantle-bg/60 rounded-xl p-4 border border-mantle-border/50">
+              <div className="flex items-center justify-center gap-3 text-sm">
+                <span className="bg-blue-500/10 text-blue-400 border border-blue-500/20 px-3 py-1.5 rounded-lg text-xs font-medium">
                   Bybit CeFi
                 </span>
-                <span className="text-mantle-cyan">→</span>
-                <span className="bg-mantle-cyan/20 text-mantle-cyan px-2 py-1 rounded">
+                <IconArrowRight className="w-4 h-4 text-mantle-primary" />
+                <span className="bg-mantle-primary/10 text-mantle-primary border border-mantle-primary/20 px-3 py-1.5 rounded-lg text-xs font-medium">
                   Mantle Chain
                 </span>
-                <span className="text-mantle-cyan">→</span>
-                <span className="bg-green-500/20 text-green-400 px-2 py-1 rounded">
+                <IconArrowRight className="w-4 h-4 text-mantle-primary" />
+                <span className="bg-green-up/10 text-green-up border border-green-up/20 px-3 py-1.5 rounded-lg text-xs font-medium">
                   DeFi Yield
                 </span>
-                <span className="text-mantle-cyan">→</span>
-                <span className="text-yellow-400">📈</span>
               </div>
-              <p className="text-center mt-2">
-                Capital flows from CeFi → on-chain yield → ecosystem growth
+              <p className="text-center mt-3 text-[11px] text-mantle-dim">
+                Capital flows: CeFi → on-chain yield → ecosystem growth
               </p>
             </div>
           </Card>
 
-          {/* mETH / cmETH Intelligence */}
-          <Card title="mETH / cmETH Intelligence" icon="🥩">
+          <Card title="mETH / cmETH Intelligence" icon={<IconStake />}>
             <div className="grid grid-cols-2 gap-3">
               <StatBox
                 label="Total ETH Staked"
@@ -175,16 +190,16 @@ export function Dashboard() {
           </Card>
         </div>
 
-        {/* Row 2: Yield Finder */}
-        <Card title="Yield Finder" icon="💰" className="col-span-full">
+        {/* Row 3: Yield Finder */}
+        <Card title="Yield Finder" icon={<IconYield />} className="col-span-full">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-mantle-muted text-xs border-b border-mantle-border">
-                  <th className="text-left py-2 px-2">Protocol</th>
-                  <th className="text-left py-2 px-2">Asset</th>
-                  <th className="text-right py-2 px-2">APY</th>
-                  <th className="text-right py-2 px-2">TVL</th>
+                <tr className="text-mantle-dim text-[11px] uppercase tracking-wider border-b border-mantle-border">
+                  <th className="text-left py-2.5 px-3">Protocol</th>
+                  <th className="text-left py-2.5 px-3">Asset</th>
+                  <th className="text-right py-2.5 px-3">APY</th>
+                  <th className="text-right py-2.5 px-3">TVL</th>
                 </tr>
               </thead>
               <tbody>
@@ -195,20 +210,20 @@ export function Dashboard() {
                   ) => (
                     <tr
                       key={y.pool || i}
-                      className="border-b border-mantle-border/50 hover:bg-mantle-dark/30"
+                      className="border-b border-mantle-border/30 hover:bg-mantle-surface/50 transition-colors"
                     >
-                      <td className="py-2 px-2 capitalize">
+                      <td className="py-2.5 px-3 capitalize text-mantle-text">
                         {y.project.replace(/-/g, " ")}
                       </td>
-                      <td className="py-2 px-2 font-mono text-xs">
+                      <td className="py-2.5 px-3 font-mono text-xs text-mantle-muted">
                         {y.symbol}
                       </td>
                       <td
-                        className={`py-2 px-2 text-right font-bold ${apyColor(y.apy || 0)}`}
+                        className={`py-2.5 px-3 text-right font-bold tabular-nums ${apyColor(y.apy || 0)}`}
                       >
                         {(y.apy || 0).toFixed(2)}%
                       </td>
-                      <td className="py-2 px-2 text-right text-mantle-muted">
+                      <td className="py-2.5 px-3 text-right text-mantle-dim tabular-nums">
                         {formatUsd(y.tvlUsd || 0)}
                       </td>
                     </tr>
@@ -218,32 +233,31 @@ export function Dashboard() {
             </table>
           </div>
           {(data.yields || []).length === 0 && (
-            <div className="text-center text-mantle-muted py-4">
+            <div className="text-center text-mantle-muted py-8">
               No yield data available
             </div>
           )}
         </Card>
 
-        {/* Row 3: Ecosystem Pulse + Aave Markets */}
+        {/* Row 4: Ecosystem Pulse + Aave Markets */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Ecosystem Pulse */}
-          <Card title="Ecosystem Pulse" icon="📊">
-            <div className="grid grid-cols-2 gap-3 mb-4">
+          <Card title="Ecosystem Pulse" icon={<IconPulse />}>
+            <div className="grid grid-cols-2 gap-3 mb-5">
               <StatBox
                 label="Total TVL"
                 value={formatUsd(data.currentTvl || 0)}
                 change={`${(data.tvlChange7d || 0).toFixed(1)}% (7d)`}
               />
               <StatBox
-                label="Stablecoin Market Cap"
+                label="Stablecoin Mkt Cap"
                 value="~$980M"
                 change="ATH"
                 small
               />
             </div>
             <TvlChart data={data.tvlHistory || []} />
-            <div className="mt-4 space-y-1">
-              <div className="text-xs text-mantle-muted mb-2">
+            <div className="mt-5 space-y-0">
+              <div className="text-[11px] text-mantle-dim uppercase tracking-wider mb-2.5">
                 Top Protocols by TVL
               </div>
               {(data.protocols || [])
@@ -252,11 +266,11 @@ export function Dashboard() {
                   (p: { name: string; tvl: number; category: string }, i: number) => (
                     <div
                       key={i}
-                      className="flex justify-between text-xs py-1 border-b border-mantle-border/30"
+                      className="flex justify-between text-xs py-2 border-b border-mantle-border/20"
                     >
-                      <span className="text-white">{p.name}</span>
-                      <span className="text-mantle-muted">
-                        {formatUsd(p.tvl || 0)} · {p.category}
+                      <span className="text-mantle-text">{p.name}</span>
+                      <span className="text-mantle-dim tabular-nums">
+                        {formatUsd(p.tvl || 0)} · <span className="text-mantle-muted">{p.category}</span>
                       </span>
                     </div>
                   )
@@ -264,8 +278,7 @@ export function Dashboard() {
             </div>
           </Card>
 
-          {/* Aave V3 Markets (on-chain) */}
-          <Card title="Aave V3 Markets (Live On-Chain)" icon="⛓️">
+          <Card title="Aave V3 Markets (Live On-Chain)" icon={<IconChain />}>
             <div className="space-y-2">
               {(data.aaveMarkets || []).map(
                 (
@@ -280,22 +293,22 @@ export function Dashboard() {
                 ) => (
                   <div
                     key={i}
-                    className="bg-mantle-dark/50 rounded-lg p-3 flex items-center justify-between"
+                    className="bg-mantle-bg/60 rounded-xl p-3.5 flex items-center justify-between border border-mantle-border/30 hover:border-mantle-border/60 transition-colors"
                   >
                     <div>
                       <div className="font-semibold text-white text-sm">
                         {r.symbol}
                       </div>
-                      <div className="text-xs text-mantle-muted">
-                        Supply: {formatNumber(parseFloat(r.totalSupply))} ·
-                        Borrow: {formatNumber(parseFloat(r.totalBorrow))}
+                      <div className="text-[11px] text-mantle-dim mt-0.5 tabular-nums">
+                        Supply: {formatNumber(parseFloat(r.totalSupply))} · Borrow: {formatNumber(parseFloat(r.totalBorrow))}
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="text-green-yield text-sm font-bold">
-                        {r.supplyAPY}% <span className="text-xs font-normal text-mantle-muted">supply</span>
+                      <div className="text-green-up text-sm font-bold tabular-nums">
+                        {r.supplyAPY}%{" "}
+                        <span className="text-[10px] font-normal text-mantle-dim">supply</span>
                       </div>
-                      <div className="text-mantle-red text-xs">
+                      <div className="text-red-down text-[11px] tabular-nums">
                         {r.borrowAPY}% borrow
                       </div>
                     </div>
@@ -303,7 +316,7 @@ export function Dashboard() {
                 )
               )}
               {(data.aaveMarkets || []).length === 0 && (
-                <div className="text-center text-mantle-muted py-4 text-sm">
+                <div className="text-center text-mantle-muted py-8 text-sm">
                   Loading Aave markets...
                 </div>
               )}
@@ -311,8 +324,8 @@ export function Dashboard() {
           </Card>
         </div>
 
-        {/* Row 4: Core Assets */}
-        <Card title="Core Assets Monitor" icon="🪙">
+        {/* Row 5: Core Assets */}
+        <Card title="Core Assets Monitor" icon={<IconToken />}>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
             {data.prices?.mantle && (
               <StatBox
@@ -356,24 +369,24 @@ export function Dashboard() {
         </Card>
 
         {/* Footer */}
-        <footer className="text-center text-xs text-mantle-muted py-8 border-t border-mantle-border">
+        <footer className="text-center text-[11px] text-mantle-dim py-10 border-t border-mantle-border/50 space-y-2">
           <p>
-            🔮 Mantle Oracle — Built by{" "}
+            Mantle ANALYZOOOR — Built by{" "}
             <a
               href="https://x.com/Pudgy3588"
               target="_blank"
-              className="text-mantle-cyan hover:underline"
+              className="text-mantle-primary hover:text-mantle-primary-light transition-colors"
             >
               @Pudgy3588
             </a>{" "}
             for the Mantle Squad Bounty
           </p>
-          <p className="mt-1">
+          <p>
             Powered by{" "}
             <a
               href="https://github.com/mantle-xyz/mantle-agent-scaffold"
               target="_blank"
-              className="text-mantle-cyan hover:underline"
+              className="text-mantle-primary hover:text-mantle-primary-light transition-colors"
             >
               mantle-mcp
             </a>{" "}
@@ -381,19 +394,17 @@ export function Dashboard() {
             <a
               href="https://github.com/mantle-xyz/mantle-skills"
               target="_blank"
-              className="text-mantle-cyan hover:underline"
+              className="text-mantle-primary hover:text-mantle-primary-light transition-colors"
             >
               mantle-skills
             </a>{" "}
             · ERC-8004
           </p>
-          <p className="mt-1">
+          <p className="text-mantle-dim/60">
             Last updated: {new Date(data.updatedAt).toLocaleString()}
           </p>
         </footer>
       </main>
-
-
     </div>
   );
 }

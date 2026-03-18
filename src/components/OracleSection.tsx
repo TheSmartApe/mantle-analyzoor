@@ -3,6 +3,7 @@ import { useChat } from "@ai-sdk/react";
 import { useState, useRef, useEffect } from "react";
 import { useAccount } from "wagmi";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
+import { IconOracle, IconLock, IconWarning, IconCheck } from "./icons";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function OracleSection({ dashboardData }: { dashboardData: any }) {
@@ -51,35 +52,38 @@ export function OracleSection({ dashboardData }: { dashboardData: any }) {
   ];
 
   return (
-    <div className="bg-mantle-card border border-mantle-border rounded-xl overflow-hidden">
+    <div className="bg-mantle-card border border-mantle-border rounded-2xl overflow-hidden">
       {/* Header */}
-      <div className="bg-gradient-to-r from-mantle-cyan/10 to-mantle-red/5 border-b border-mantle-border px-6 py-4 flex items-center justify-between">
+      <div className="bg-gradient-to-r from-mantle-primary/5 via-mantle-card to-mantle-primary/3 border-b border-mantle-border px-6 py-5 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <span className="text-3xl">🤖</span>
+          <IconOracle className="w-7 h-7 text-mantle-primary" />
           <div>
-            <h2 className="text-lg font-bold text-white">Ask Mantle Oracle</h2>
-            <p className="text-xs text-mantle-muted">
+            <h2 className="text-lg font-bold text-white tracking-tight">
+              Ask <span className="text-mantle-primary">ANALYZOOOR</span>
+            </h2>
+            <p className="text-[11px] text-mantle-dim mt-0.5">
               AI agent grounded in live ecosystem data · Powered by mantle-mcp &amp; mantle-skills
             </p>
           </div>
         </div>
         {canChat && (
-          <span className="text-xs bg-green-500/20 text-green-400 px-2 py-1 rounded-full">
-            ✅ {mntStatus.balance.toLocaleString("en-US", { maximumFractionDigits: 0 })} MNT
+          <span className="flex items-center gap-1.5 text-[11px] bg-green-up/10 text-green-up border border-green-up/20 px-3 py-1.5 rounded-lg font-medium">
+            <IconCheck className="w-3.5 h-3.5" />
+            {mntStatus.balance.toLocaleString("en-US", { maximumFractionDigits: 0 })} MNT
           </span>
         )}
       </div>
 
       {/* Gate: not connected */}
       {!isConnected && (
-        <div className="px-6 py-10 flex flex-col items-center gap-4">
-          <div className="text-5xl opacity-40">🔒</div>
+        <div className="px-6 py-14 flex flex-col items-center gap-5">
+          <IconLock className="w-10 h-10 text-mantle-dim" />
           <div className="text-center max-w-md">
-            <p className="text-white font-medium mb-1">
-              Connect your wallet to access the Oracle
+            <p className="text-white font-medium mb-1.5">
+              Connect your wallet to access the ANALYZOOOR
             </p>
             <p className="text-sm text-mantle-muted">
-              Hold <span className="text-mantle-cyan font-mono">10,000+ $MNT</span> on Mantle or Ethereum to unlock AI-powered ecosystem intelligence
+              Hold <span className="text-mantle-primary font-mono font-medium">10,000+ $MNT</span> on Mantle or Ethereum to unlock AI-powered ecosystem intelligence
             </p>
           </div>
           <ConnectButton />
@@ -88,25 +92,25 @@ export function OracleSection({ dashboardData }: { dashboardData: any }) {
 
       {/* Gate: checking */}
       {isConnected && !mntStatus.checked && (
-        <div className="px-6 py-10 flex flex-col items-center gap-3">
-          <div className="text-mantle-cyan animate-pulse text-2xl">🔍</div>
+        <div className="px-6 py-14 flex flex-col items-center gap-3">
+          <div className="w-8 h-8 border-2 border-mantle-primary border-t-transparent rounded-full animate-spin" />
           <p className="text-mantle-muted text-sm">Checking $MNT balance across chains...</p>
         </div>
       )}
 
       {/* Gate: not enough MNT */}
       {isConnected && mntStatus.checked && !mntStatus.eligible && (
-        <div className="px-6 py-10 flex flex-col items-center gap-4">
-          <div className="text-5xl opacity-40">⚠️</div>
+        <div className="px-6 py-14 flex flex-col items-center gap-5">
+          <IconWarning className="w-10 h-10 text-yellow-warn" />
           <div className="text-center max-w-md">
-            <p className="text-white font-medium mb-1">Insufficient $MNT Balance</p>
+            <p className="text-white font-medium mb-1.5">Insufficient $MNT Balance</p>
             <p className="text-sm text-mantle-muted">
               You hold{" "}
-              <span className="text-mantle-cyan font-mono font-bold">
+              <span className="text-mantle-primary font-mono font-bold">
                 {mntStatus.balance.toLocaleString("en-US", { maximumFractionDigits: 0 })}
               </span>{" "}
               MNT · Need{" "}
-              <span className="text-white font-mono">10,000+</span> to access the Oracle
+              <span className="text-white font-mono">10,000+</span> to access the ANALYZOOOR
             </p>
           </div>
           <ConnectButton />
@@ -115,12 +119,13 @@ export function OracleSection({ dashboardData }: { dashboardData: any }) {
 
       {/* Chat: unlocked */}
       {canChat && (
-        <div className="flex flex-col" style={{ minHeight: 320 }}>
-          {/* Messages */}
-          <div className="flex-1 overflow-y-auto px-6 py-4 space-y-3 max-h-[400px]">
+        <div className="flex flex-col" style={{ minHeight: 340 }}>
+          <div className="flex-1 overflow-y-auto px-6 py-5 space-y-3 max-h-[420px]">
             {messages.length === 0 && (
-              <div className="space-y-3">
-                <p className="text-mantle-muted text-sm">Ask anything about the Mantle ecosystem — answers are grounded in the live data below.</p>
+              <div className="space-y-4">
+                <p className="text-mantle-muted text-sm">
+                  Ask anything about the Mantle ecosystem — answers are grounded in the live data below.
+                </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {suggestions.map((s, i) => (
                     <button
@@ -131,9 +136,9 @@ export function OracleSection({ dashboardData }: { dashboardData: any }) {
                         } as React.ChangeEvent<HTMLInputElement>;
                         handleInputChange(event);
                       }}
-                      className="text-left bg-mantle-dark/60 hover:bg-mantle-dark border border-mantle-border/50 hover:border-mantle-cyan/30 rounded-lg px-3 py-2 text-xs text-mantle-muted hover:text-mantle-cyan transition-colors cursor-pointer"
+                      className="text-left bg-mantle-bg/60 hover:bg-mantle-surface border border-mantle-border/50 hover:border-mantle-primary/30 rounded-xl px-4 py-3 text-xs text-mantle-muted hover:text-mantle-primary transition-all cursor-pointer"
                     >
-                      → {s}
+                      {s}
                     </button>
                   ))}
                 </div>
@@ -145,10 +150,10 @@ export function OracleSection({ dashboardData }: { dashboardData: any }) {
                 className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 <div
-                  className={`max-w-[80%] px-4 py-2.5 rounded-xl text-sm ${
+                  className={`max-w-[80%] px-4 py-3 rounded-2xl text-sm leading-relaxed ${
                     m.role === "user"
-                      ? "bg-mantle-cyan/20 text-white rounded-br-sm"
-                      : "bg-mantle-dark border border-mantle-border text-mantle-text rounded-bl-sm"
+                      ? "bg-mantle-primary/15 text-white rounded-br-md"
+                      : "bg-mantle-bg border border-mantle-border/50 text-mantle-text rounded-bl-md"
                   }`}
                 >
                   <div className="whitespace-pre-wrap">{m.content}</div>
@@ -157,7 +162,7 @@ export function OracleSection({ dashboardData }: { dashboardData: any }) {
             ))}
             {isLoading && (
               <div className="flex justify-start">
-                <div className="bg-mantle-dark border border-mantle-border rounded-xl px-4 py-2.5 text-sm text-mantle-muted">
+                <div className="bg-mantle-bg border border-mantle-border/50 rounded-2xl rounded-bl-md px-4 py-3 text-sm text-mantle-dim">
                   <span className="animate-pulse">Analyzing ecosystem data...</span>
                 </div>
               </div>
@@ -165,7 +170,6 @@ export function OracleSection({ dashboardData }: { dashboardData: any }) {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Input */}
           <form
             onSubmit={handleSubmit}
             className="px-6 py-4 border-t border-mantle-border flex gap-3"
@@ -174,12 +178,12 @@ export function OracleSection({ dashboardData }: { dashboardData: any }) {
               value={input}
               onChange={handleInputChange}
               placeholder="Ask about yields, mETH, CeDeFi strategies, protocols..."
-              className="flex-1 bg-mantle-dark border border-mantle-border rounded-xl px-4 py-3 text-sm text-white placeholder-mantle-muted focus:outline-none focus:border-mantle-cyan transition-colors"
+              className="flex-1 bg-mantle-bg border border-mantle-border rounded-xl px-4 py-3 text-sm text-white placeholder-mantle-dim focus:outline-none focus:border-mantle-primary/50 transition-colors"
             />
             <button
               type="submit"
               disabled={isLoading || !input.trim()}
-              className="bg-mantle-cyan text-black px-5 py-3 rounded-xl text-sm font-semibold hover:bg-mantle-cyan/90 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-opacity"
+              className="bg-mantle-primary text-mantle-bg px-6 py-3 rounded-xl text-sm font-semibold hover:bg-mantle-primary-light disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed transition-all"
             >
               Ask
             </button>

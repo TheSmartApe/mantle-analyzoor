@@ -3,9 +3,9 @@ import "./globals.css";
 import { Web3Provider } from "@/components/Web3Provider";
 
 export const metadata: Metadata = {
-  title: "Mantle Oracle — AI-Powered Ecosystem Intelligence",
+  title: "Mantle ANALYZOOOR — AI-Powered Ecosystem Intelligence",
   description:
-    "Live dashboard with AI agent for the Mantle blockchain ecosystem. Track CeDeFi flows, mETH staking, yields, and more.",
+    "Live dashboard with AI agent for the Mantle blockchain ecosystem. Track CeDeFi flows, mETH staking, yields, and more. Built by @Pudgy3588.",
 };
 
 export default function RootLayout({

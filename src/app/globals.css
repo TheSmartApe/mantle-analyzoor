@@ -1,30 +1,37 @@
 @import "tailwindcss";
 
 @theme {
-  --color-mantle-cyan: #00BDD6;
-  --color-mantle-red: #FF596E;
-  --color-mantle-dark: #0a0e17;
-  --color-mantle-card: #111827;
-  --color-mantle-border: #1f2937;
-  --color-mantle-text: #e5e7eb;
-  --color-mantle-muted: #9ca3af;
-  --color-green-yield: #22c55e;
-  --color-yellow-yield: #eab308;
+  /* Mantle brand palette */
+  --color-mantle-primary: #65B3AE;
+  --color-mantle-primary-light: #98D6D1;
+  --color-mantle-primary-dark: #4A9A95;
+  --color-mantle-accent: #C1FF72;
+
+  /* Backgrounds */
+  --color-mantle-bg: #0B0D0F;
+  --color-mantle-card: #12161B;
+  --color-mantle-card-hover: #181D24;
+  --color-mantle-surface: #1A1F27;
+  --color-mantle-border: #1E252E;
+  --color-mantle-border-light: #2A3340;
+
+  /* Text */
+  --color-mantle-text: #E8EAED;
+  --color-mantle-muted: #7A8599;
+  --color-mantle-dim: #4A5568;
+
+  /* Status */
+  --color-green-up: #22C55E;
+  --color-red-down: #EF4444;
+  --color-yellow-warn: #EAB308;
 }
 
 body {
-  background: var(--color-mantle-dark);
+  background: var(--color-mantle-bg);
   color: var(--color-mantle-text);
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--color-mantle-dark);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-mantle-border);
-  border-radius: 3px;
-}
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-mantle-border); border-radius: 2px; }
