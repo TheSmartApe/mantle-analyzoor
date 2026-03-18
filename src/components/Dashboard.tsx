@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Card, StatBox } from "./Card";
 import { TvlChart } from "./TvlChart";
 import { OracleSection } from "./OracleSection";
+import { AgentPortfolio } from "./AgentPortfolio";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import {
   IconVault,
@@ -108,7 +109,10 @@ export function Dashboard() {
       </header>
 
       <main className="max-w-7xl mx-auto px-6 py-8 space-y-8">
-        {/* Section 1: Ask ANALYZOOOR */}
+        {/* Section 1: Agent Portfolio */}
+        <AgentPortfolio />
+
+        {/* Section 2: Ask ANALYZOOOR */}
         <OracleSection dashboardData={data} />
 
         {/* Row 2: CeDeFi Flywheel + mETH Intelligence */}
