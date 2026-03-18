@@ -155,10 +155,30 @@ export function OracleSection({ dashboardData }: { dashboardData: any }) {
                 </div>
               </div>
             ))}
-            {isLoading && (
+            {isLoading && messages[messages.length - 1]?.role === "user" && (
               <div className="flex justify-start">
-                <div className="bg-mantle-bg border border-mantle-border/50 rounded-2xl rounded-bl-md px-4 py-3 text-sm text-mantle-dim">
-                  <span className="animate-pulse">Analyzing ecosystem data...</span>
+                <div className="bg-mantle-bg border border-mantle-border/50 rounded-2xl rounded-bl-md px-5 py-4 max-w-[80%]">
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="relative w-5 h-5">
+                      <div className="absolute inset-0 border-2 border-mantle-primary/30 rounded-full" />
+                      <div className="absolute inset-0 border-2 border-mantle-primary border-t-transparent rounded-full animate-spin" />
+                    </div>
+                    <span className="text-sm font-medium text-mantle-primary">ANALYZOOOR</span>
+                  </div>
+                  <div className="flex flex-col gap-2 pl-8">
+                    <div className="flex items-center gap-2 text-xs text-mantle-dim">
+                      <svg className="w-3.5 h-3.5 text-mantle-primary animate-pulse" viewBox="0 0 24 24" fill="none"><path d="M3 12h3l3-8 4 16 3-8h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                      <span className="animate-pulse">Scanning on-chain data...</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-xs text-mantle-dim" style={{ animationDelay: "300ms" }}>
+                      <svg className="w-3.5 h-3.5 text-mantle-primary/60 animate-pulse" style={{ animationDelay: "300ms" }} viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5"/><path d="M12 6v12M8 9.5h8M8 14.5h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
+                      <span className="animate-pulse" style={{ animationDelay: "300ms" }}>Cross-referencing yield data...</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-xs text-mantle-dim" style={{ animationDelay: "600ms" }}>
+                      <svg className="w-3.5 h-3.5 text-mantle-primary/40 animate-pulse" style={{ animationDelay: "600ms" }} viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/><path d="M12 22V12M3 7l9 5 9-5" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/></svg>
+                      <span className="animate-pulse" style={{ animationDelay: "600ms" }}>Formulating response...</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             )}
