@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Card, StatBox } from "./Card";
 import { TvlChart } from "./TvlChart";
-import { ChatPanel } from "./ChatPanel";
+import { OracleSection } from "./OracleSection";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -89,7 +89,10 @@ export function Dashboard() {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 py-6 space-y-6">
-        {/* Row 1: CeDeFi Flywheel + mETH Intelligence */}
+        {/* Section 1: Ask Mantle Oracle */}
+        <OracleSection dashboardData={data} />
+
+        {/* Row 2: CeDeFi Flywheel + mETH Intelligence */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* CeDeFi Flywheel Tracker */}
           <Card title="CeDeFi Flywheel Tracker" icon="🏦">
@@ -390,8 +393,7 @@ export function Dashboard() {
         </footer>
       </main>
 
-      {/* Chat Panel */}
-      <ChatPanel dashboardData={data} />
+
     </div>
   );
 }
