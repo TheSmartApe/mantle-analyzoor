@@ -83,7 +83,7 @@ export function OracleSection({ dashboardData }: { dashboardData: any }) {
               Connect your wallet to access the ANALYZOOOR
             </p>
             <p className="text-sm text-mantle-muted">
-              Hold <span className="text-mantle-primary font-mono font-medium">10,000+ $MNT</span> on Mantle or Ethereum to unlock AI-powered ecosystem intelligence
+              Exclusive access for $MNT holders — connect to verify
             </p>
           </div>
           <ConnectButton />
@@ -105,12 +105,7 @@ export function OracleSection({ dashboardData }: { dashboardData: any }) {
           <div className="text-center max-w-md">
             <p className="text-white font-medium mb-1.5">Insufficient $MNT Balance</p>
             <p className="text-sm text-mantle-muted">
-              You hold{" "}
-              <span className="text-mantle-primary font-mono font-bold">
-                {mntStatus.balance.toLocaleString("en-US", { maximumFractionDigits: 0 })}
-              </span>{" "}
-              MNT · Need{" "}
-              <span className="text-white font-mono">10,000+</span> to access the ANALYZOOOR
+              No $MNT detected in your wallet. This feature is reserved for $MNT holders.
             </p>
           </div>
           <ConnectButton />

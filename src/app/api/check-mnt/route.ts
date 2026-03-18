@@ -3,7 +3,7 @@ import { createPublicClient, http, formatUnits, type Address } from "viem";
 import { mainnet } from "viem/chains";
 import { mantle } from "@/lib/mantle";
 
-const MNT_THRESHOLD = 10_000;
+const MNT_THRESHOLD = 1;
 
 // MNT token address on Ethereum mainnet
 const MNT_ETH_ADDRESS = "0x3c3a81e81dc49A522A592e7622A7E711c06bf354" as Address;
